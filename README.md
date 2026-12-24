@@ -45,7 +45,7 @@ to cite the specific span of the transcript that justified it.
 
 ## Corpus quality control
 
-The question bank is **1,196 questions across 87 categories**, and a bank that
+The question bank is **1,196 questions in 10 categories and 95 subcategories**, and a bank that
 size degrades quietly. A linter enforces it:
 
 | Check | Why |
@@ -62,11 +62,12 @@ The 90% threshold is the interesting decision: it is a tunable boundary trading
 false positives against false negatives, and it was set deliberately to err
 toward flagging.
 
-## On-device speech
+## Speech
 
-Interview audio is synthesised on-device with **Kokoro-82M** exported to ONNX at
-**q8 quantization** — small enough to ship in the bundle, so a practice
-interview doesn't depend on a network round-trip per line.
+Interview audio is synthesised by a self-hosted **Kokoro-82M** on the server,
+streamed back as raw PCM, with Edge and browser speech as fallbacks; speech in
+is Whisper transcription on the server. There is no per-call vendor cost for
+the voice, and no third-party voice API in the loop.
 
 ## Stack
 
